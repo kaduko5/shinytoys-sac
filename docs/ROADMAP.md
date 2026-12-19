@@ -45,3 +45,8 @@ Criar chamado direto do Gmail (depois que os campos estiverem estáveis).
 - [x] Exportar Excel (`sac_exportar_tickets`, até 5.000 linhas, mesmos filtros).
 - [x] Fix: chamado cancelado conta como encerrado (mensagem nova abre chamado novo).
 - [x] Assistente WhatsApp (setor → tipo → e-mail → CNPJ), modo teste com 11918520852.
+
+## Unificação no ERP (19/12) — aprovado pelo Carlos
+- Gestão unificada de chamados e tarefas no **ERP** (shiny-erp). O SAC continua gravando no DADOSAI; o ERP copia de tempos em tempos.
+- [x] Lado SAC: `public.sac_exportar_erp(p_desde, p_limite)` (só service_role), incremental por `updated_at`, com cliente e itens por SKU. Migration `20261219120000_sac_exportar_erp.sql`.
+- [ ] Lado ERP (sessão do ERP): receber em `public.tarefas` (origem='sac') + itens por SKU, cópia a cada ~10 min.
